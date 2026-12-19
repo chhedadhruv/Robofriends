@@ -42,14 +42,14 @@ Visit the live application: [robofriends.dhruvchheda.com](https://robofriends.dh
 3. **Set up environment variables:**
    Create a `.env` file in the root directory with the following variables:
    ```env
-   REACT_APP_ROBOTS_API_URL=your_google_sheets_api_url
-   REACT_APP_ADD_ROBOT_FORM_URL=your_google_form_url
-   REACT_APP_ROBOHASH_API_URL=https://robohash.org
+   ROBOTS_API_URL=your_google_sheets_api_url
+   ADD_ROBOT_FORM_URL=your_google_form_url
+   ROBOHASH_API_URL=https://robohash.org
    ```
 
 4. **Start the development server:**
    ```bash
-   npm start
+   npm run dev
    ```
 
 5. **Open your browser:**
@@ -75,18 +75,18 @@ Visit the live application: [robofriends.dhruvchheda.com](https://robofriends.dh
 ## 🏗️ Project Structure
 
 ```
-src/
-├── App.js          # Main application component
-├── App.css         # Styling and animations
-├── index.js        # React DOM rendering
-├── SEGA.woff       # Custom font file
-└── reportWebVitals.js
+app/            # Next.js App Router: layout, home, /robot/[id], sitemap, robots, manifest, OG image
+components/     # Gallery, SearchBox (ARIA combobox), RobotCard, ThemeToggle, ...
+lib/            # Data fetching (ISR, 1h) and localStorage hooks
 ```
+
+## 🚀 Deploying
+
+Deploy on Vercel. Set `ROBOTS_API_URL`, `ADD_ROBOT_FORM_URL`, `ROBOHASH_API_URL` and `SITE_URL`. Pages use ISR (hourly), so new Google Sheet rows appear without a rebuild, and each robot gets its own indexable `/robot/[id]` page listed in `/sitemap.xml`.
 
 ## 🧪 Technologies Used
 
-- **Frontend Framework**: React 18
-- **UI Library**: React Bootstrap 5
+- **Framework**: Next.js (App Router) + React 19
 - **Icons**: React Icons (Font Awesome)
 - **Styling**: Custom CSS with Bootstrap
 - **API Integration**: Google Sheets API for data
@@ -95,7 +95,6 @@ src/
 ## 📦 Dependencies
 
 - `react` & `react-dom` - Core React framework
-- `react-bootstrap` & `bootstrap` - UI components and styling
 - `react-icons` - Icon library
 
 ## 🔧 Development Features
